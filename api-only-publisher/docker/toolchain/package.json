@@ -3,6 +3,7 @@
   "private": true,
   "description": "The toolchain the api-only-publisher Docker image carries, which is part of the Publisher: change it with npm run toolchain:update, which keeps TOOLCHAIN_PIN in src/init-config.js, the image's labels and the README in step; test/docker.test.js checks them.",
   "x-updater": "report-only",
+  "x-updater-command": ["../../scripts/toolchain-update.sh", "--audit-fix"],
   "dependencies": {
     "@asyncapi/cli": "6.2.0",
     "@redocly/cli": "2.57.0"

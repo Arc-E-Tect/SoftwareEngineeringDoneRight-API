@@ -34,6 +34,17 @@ test("the toolchain asks a dependency updater to report a newer version, not ins
     assert.strictEqual(manifest["x-updater"], "report-only");
 });
 
+test("the toolchain names the command a dependency updater may run to apply npm audit fixes to it", () => {
+    // An argument list, run from the toolchain's directory without a shell: the change it
+    // makes is the Publisher's own, on its own branch and in its own pull request.
+    const toolchain = path.join(ROOT, "docker", "toolchain");
+    const manifest = JSON.parse(fs.readFileSync(path.join(toolchain, "package.json"), "utf8"));
+    const [program, ...args] = manifest["x-updater-command"];
+    assert.strictEqual(path.resolve(toolchain, program), path.join(ROOT, "scripts", "toolchain-update.sh"));
+    assert.ok(fs.statSync(path.resolve(toolchain, program)).mode & 0o111, "the command is executable");
+    assert.deepStrictEqual(args, ["--audit-fix"]);
+});
+
 test("the Publisher's own dependencies, its release tooling included, are left to a dependency updater", () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
     assert.strictEqual(manifest["x-updater"], undefined);
