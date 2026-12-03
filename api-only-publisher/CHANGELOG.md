@@ -1,3 +1,15 @@
+# [0.21.0](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.20.2...api-only-publisher-v0.21.0) (2026-12-03)
+
+
+### ✨ New and updated features
+
+* **api-only-publisher:** make a blocked Docker Hub promotion prominent, with the finding and its remedy ([#156](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/156)) ([7728857](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/772885735aa2daeb5b04d4abfc777ea26d130a44)), closes [#156](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/156) [#155](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/155)
+
+
+### 🔧 Misc
+
+* **api-only-publisher:** update README version to 0.20.2 [skip ci] ([38d7c83](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/38d7c83b54c3cc32f71fb5ce89a55129635e1bce))
+
 ## [0.20.2](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.20.1...api-only-publisher-v0.20.2) (2026-12-03)
 
 
