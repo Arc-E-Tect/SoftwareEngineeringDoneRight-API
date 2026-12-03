@@ -167,6 +167,55 @@ function writeGenerated(out, members, content) {
     );
 }
 
+/** The sections whose keys are local to a member's document, and so are namespaced in an aggregate. */
+const NAMESPACED_SECTIONS = ["channels", "operations"];
+
+/**
+ * A member's channels and operations, each key namespaced as `<member>.<key>`.
+ *
+ * A key is local to the document that defines it: two members may both name
+ * their audit channel `auditV1`, at different addresses, without either being
+ * wrong. Namespacing every key, not only the ones that happen to collide, keeps
+ * a member's keys the same whichever other members an aggregate lists, and says
+ * in the portfolio where each one comes from.
+ *
+ * Every document-root reference into those sections -- `#/channels/auditV1`,
+ * `#/channels/auditV1/messages/thingDone`, `#/operations/...` -- is rewritten to
+ * the namespaced key, because `#` resolves against the aggregate once merged.
+ * Any other reference -- a shared server, a file -- is left as it is.
+ *
+ * @returns {{channels: object, operations: object}}
+ */
+function namespaced(doc, member) {
+    const keys = {};
+    for (const section of NAMESPACED_SECTIONS) {
+        keys[section] = new Set(Object.keys(doc[section] || {}));
+    }
+    const rewrite = (value) => {
+        if (Array.isArray(value)) return value.map(rewrite);
+        if (!value || typeof value !== "object") return value;
+        const out = {};
+        for (const [key, inner] of Object.entries(value)) {
+            out[key] = key === "$ref" && typeof inner === "string" ? rewriteRef(inner) : rewrite(inner);
+        }
+        return out;
+    };
+    const rewriteRef = (ref) => {
+        const match = /^#\/([^/]+)\/([^/]+)(\/.*)?$/.exec(ref);
+        if (!match || !keys[match[1]] || !keys[match[1]].has(match[2])) return ref;
+        return `#/${match[1]}/${member}.${match[2]}${match[3] || ""}`;
+    };
+    const result = {};
+    for (const section of NAMESPACED_SECTIONS) {
+        if (!doc[section]) continue;
+        result[section] = {};
+        for (const [key, value] of Object.entries(doc[section])) {
+            result[section][`${member}.${key}`] = rewrite(value);
+        }
+    }
+    return result;
+}
+
 /**
  * Synthesise an aggregate AsyncAPI bundle root into the staged tree.
  *
@@ -184,8 +233,9 @@ function generateAsyncApi(config, target, { log = () => {} } = {}) {
 
         merged.asyncapi = merged.asyncapi || doc.asyncapi;
         mergeSection(merged, doc, "servers", member, seen, { mode: "agree" });
-        mergeSection(merged, doc, "channels", member, seen);
-        mergeSection(merged, doc, "operations", member, seen);
+        const own = namespaced(doc, member);
+        mergeSection(merged, own, "channels", member, seen);
+        mergeSection(merged, own, "operations", member, seen);
     }
 
     merged.info = aggregateInfo(spec, target, members, "asyncapi");
