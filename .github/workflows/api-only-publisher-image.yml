@@ -342,14 +342,18 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      # To open, or update, the issue that tells of a blocked promotion.
+      issues: write
     env:
       IMAGE: ${{ inputs.ghcr_image }}@${{ needs.Manifest.outputs.digest }}
     steps:
-      - name: Checkout the accepted findings
+      - name: Checkout the accepted findings and the report script
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ env.SOURCE_REF }}
-          sparse-checkout: api-only-publisher/.trivyignore.yaml
+          sparse-checkout: |
+            api-only-publisher/.trivyignore.yaml
+            api-only-publisher/docker/blocked-promotion.js
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
@@ -374,15 +378,52 @@ jobs:
           path: reports/
 
       - name: Gate on fixable critical findings
+        id: gate
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           # Blocks the promotion to Docker Hub on a CRITICAL finding that has a fix,
           # less those .trivyignore.yaml accepts, each with its reason and expiry.
           # Findings with no fix, in any Debian base, are reported but never block.
+          # The npm package is released by now, so a block is made prominent: each
+          # finding and its remedy in the summary and as an annotation, and an issue
+          # (next step) -- see README.adoc#docker-scanning.
+          mkdir -p gate
+          blocked=false
           for platform in linux/amd64 linux/arm64; do
-            docker run --rm -v "$PWD/api-only-publisher:/cfg:ro" -v "$RUNNER_TEMP/trivy:/root/.cache" "$TRIVY" image --quiet --scanners vuln \
+            report="gate/$(echo "$platform" | tr / -).json"
+            if ! docker run --rm -v "$PWD/api-only-publisher:/cfg:ro" -v "$PWD/gate:/gate" -v "$RUNNER_TEMP/trivy:/root/.cache" "$TRIVY" image --quiet --scanners vuln \
               --platform "$platform" --severity CRITICAL --ignore-unfixed \
-              --ignorefile /cfg/.trivyignore.yaml --exit-code 1 "$IMAGE"
+              --ignorefile /cfg/.trivyignore.yaml --format json --output "/$report" --exit-code 1 "$IMAGE"; then
+              blocked=true
+            fi
           done
+          # A re-publish builds from its version's tag, which may predate the report script.
+          if [ "$blocked" = true ] && [ -f api-only-publisher/docker/blocked-promotion.js ]; then
+            node api-only-publisher/docker/blocked-promotion.js report --version "$VERSION" --run-url "$RUN_URL" \
+              --title-out gate/title --body-out gate/body.md gate/*.json
+            if [ -f gate/body.md ]; then
+              { echo "## Docker Hub promotion blocked"; echo; cat gate/body.md; } >> "$GITHUB_STEP_SUMMARY"
+              echo "blocked=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+          [ "$blocked" = false ]
+
+      - name: Open or update the issue of the blocked promotion
+        if: ${{ failure() && steps.gate.outputs.blocked == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # One open issue at a time: a later blocked release updates it rather than
+          # adding another; Promote closes it once an image reaches Docker Hub.
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "image not promoted"' \
+            --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" --title "$(cat gate/title)" --body-file gate/body.md
+            echo "::notice title=Issue updated::#$existing"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat gate/title)" --body-file gate/body.md
+          fi
 
   Promote:
     name: Promote to Docker Hub
@@ -394,6 +435,8 @@ jobs:
       contents: read
       packages: write
       id-token: write
+      # To close the issue of an earlier blocked promotion.
+      issues: write
     env:
       DIGEST: ${{ needs.Manifest.outputs.digest }}
       FLOATING: ${{ needs.Plan.outputs.floating }}
@@ -475,6 +518,18 @@ jobs:
             done
             echo "::error::the signature of $image@$DIGEST does not verify"
             exit 1
+          done
+
+      - name: Close the issue of an earlier blocked promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An image has reached Docker Hub, so an earlier release's blocked promotion
+          # is behind us: its issue says so, and is closed.
+          gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title "image not promoted"' \
+            --json number --jq '.[].number' | while read -r number; do
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" \
+              --comment "Promoted: $VERSION reached Docker Hub as \`docker.io/$DOCKERHUB_IMAGE@$DIGEST\`."
           done
 
   Description:
