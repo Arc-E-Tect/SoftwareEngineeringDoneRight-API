@@ -764,6 +764,64 @@ Neither pass changes a fragment: this only ever merges documents.
 Prefixing paths assumes path-based routing -- a gateway mapping `/orders/**` to that service.
 Where routing is by host instead, and a prefixed path would exist nowhere, `portfolio.openapi.paths: none` leaves every path exactly as its member wrote it; a repeated path is then a genuine, reachable conflict, refused by name.
 
+What each section of an AsyncAPI aggregate uses:
+
+[cols="1,2", options="header"]
+|===
+|Section |Mode
+
+|`channels`, `operations`
+|Namespaced: every key becomes `<member>.<key>`, and every reference into them, `#/channels/...` or `#/operations/...`, follows it.
+A key is local to its member's document, so two members may both name a channel `auditV1`, at different addresses, without either being wrong.
+`unique` after namespacing, so a member listed twice is still caught by name.
+
+|`servers`
+|`agree`: several services publishing to one broker is the ordinary case.
+|===
+
+Every key is namespaced, not only the ones that collide, so a member's keys in the aggregate do not depend on which other members it lists, and the aggregate says where each one comes from.
+Two members, `orders` and `billing`, that both name their audit channel `auditV1`:
+
+[source,yaml]
+----
+# orders' bundle root
+channels:
+  auditV1:
+    address: orders.audit.v1
+    messages:
+      orderPlaced:
+        $ref: './messages/OrderPlaced.yaml'
+operations:
+  publishOrderPlaced:
+    action: send
+    channel:
+      $ref: '#/channels/auditV1'
+    messages:
+      - $ref: '#/channels/auditV1/messages/orderPlaced'
+----
+
+are both in the aggregate, each under its own namespace, with every reference into it rewritten; a reference to anything else, such as a shared server or a file, is left as it is:
+
+[source,yaml]
+----
+channels:
+  billing.auditV1:
+    address: billing.audit.v1
+    # ...
+  orders.auditV1:
+    address: orders.audit.v1
+    messages:
+      orderPlaced:
+        $ref: './messages/OrderPlaced.yaml'
+operations:
+  orders.publishOrderPlaced:
+    action: send
+    channel:
+      $ref: '#/channels/orders.auditV1'
+    messages:
+      - $ref: '#/channels/orders.auditV1/messages/orderPlaced'
+----
+
 [#aggregates-security]
 === Security
 

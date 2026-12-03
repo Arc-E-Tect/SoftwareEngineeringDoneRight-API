@@ -179,6 +179,14 @@ test("two members contributing the same path is an error -- unreachable under ta
         error instanceof AggregateError && /'beta' redefines paths\.\/orders, already contributed by 'alpha'/.test(error.message));
 });
 
+test("two members contributing the very same path is an error too: one of two identical definitions would silently vanish", () => {
+    const identicalUnderNone = library("", {
+        "specs/openapi/beta.yaml": member("Alpha", "/orders", "listOrders"),
+    }, "portfolio:\n  openapi:\n    paths: none\n");
+    assert.throws(() => generateOpenApi(identicalUnderNone, "portfolio"), (error) =>
+        error instanceof AggregateError && /'beta' redefines paths\.\/orders, already contributed by 'alpha'/.test(error.message));
+});
+
 test("an aggregate with no members is refused, by name", () => {
     const config = library();
     config.targets.portfolio.openapi.aggregate = [];

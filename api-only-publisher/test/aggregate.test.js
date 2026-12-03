@@ -83,8 +83,79 @@ test("merges every member's channels and operations into one document", () => {
     const out = generateAsyncApi(config, "portfolio");
     const merged = YAML.parse(fs.readFileSync(out, "utf8"));
 
-    assert.deepStrictEqual(Object.keys(merged.channels).sort(), ["alphaEvents", "betaEvents"]);
-    assert.deepStrictEqual(Object.keys(merged.operations).sort(), ["publishAlpha", "publishBeta"]);
+    assert.deepStrictEqual(Object.keys(merged.channels).sort(), ["alpha.alphaEvents", "beta.betaEvents"]);
+    assert.deepStrictEqual(Object.keys(merged.operations).sort(), ["alpha.publishAlpha", "beta.publishBeta"]);
+});
+
+test("every channel and operation key is namespaced by its member, so the portfolio says where each comes from", () => {
+    const config = library();
+
+    const merged = YAML.parse(fs.readFileSync(generateAsyncApi(config, "portfolio"), "utf8"));
+
+    assert.strictEqual(merged.channels["alpha.alphaEvents"].address, "alphaEvents");
+    assert.strictEqual(merged.operations["beta.publishBeta"].action, "send");
+});
+
+test("a member's references to its own channels and operations follow their namespaced keys", () => {
+    const config = library("", {
+        "specs/asyncapi/alpha.yaml": `asyncapi: 3.1.0
+info:
+  title: Alpha
+  version: 1.0.0
+servers:
+  kafka:
+    host: kafka:9092
+    protocol: kafka
+channels:
+  auditV1:
+    address: alpha.audit.v1
+    servers:
+      - $ref: '#/servers/kafka'
+    messages:
+      thingDone:
+        $ref: './messages/ThingDone.yaml'
+operations:
+  publishThingDone:
+    action: send
+    channel:
+      $ref: '#/channels/auditV1'
+    messages:
+      - $ref: '#/channels/auditV1/messages/thingDone'
+`,
+    });
+
+    const merged = YAML.parse(fs.readFileSync(generateAsyncApi(config, "portfolio"), "utf8"));
+
+    const operation = merged.operations["alpha.publishThingDone"];
+    assert.strictEqual(operation.channel.$ref, "#/channels/alpha.auditV1");
+    assert.deepStrictEqual(operation.messages, [{ $ref: "#/channels/alpha.auditV1/messages/thingDone" }]);
+    // What is not a member's channel or operation keeps its reference: a shared server, a file.
+    assert.deepStrictEqual(merged.channels["alpha.auditV1"].servers, [{ $ref: "#/servers/kafka" }]);
+    assert.strictEqual(merged.channels["alpha.auditV1"].messages.thingDone.$ref, "./messages/ThingDone.yaml");
+});
+
+test("a key that only starts like another is not rewritten with it", () => {
+    const config = library("", {
+        "specs/asyncapi/alpha.yaml": `asyncapi: 3.1.0
+info:
+  title: Alpha
+  version: 1.0.0
+channels:
+  audit:
+    address: alpha.audit
+  auditV1:
+    address: alpha.audit.v1
+operations:
+  publishAudit:
+    action: send
+    channel:
+      $ref: '#/channels/auditV1'
+`,
+    });
+
+    const merged = YAML.parse(fs.readFileSync(generateAsyncApi(config, "portfolio"), "utf8"));
+
+    assert.strictEqual(merged.operations["alpha.publishAudit"].channel.$ref, "#/channels/alpha.auditV1");
 });
 
 test("the aggregate carries its own identity, not a member's", () => {
@@ -117,15 +188,15 @@ test("the generated file says plainly that it is generated", () => {
     assert.match(text, /Do not edit/);
 });
 
-test("two members contributing the same key is an error, not a silent overwrite", () => {
-    // Whichever member lost would simply vanish from the portfolio view, and
-    // nothing would say so.
-    const config = library("", { "specs/asyncapi/beta.yaml": bundle("Beta", "alphaEvents", "publishBeta") });
+test("two members with the same channel and operation keys both appear, each under its own namespace", () => {
+    // A key is local to its member's document: two services naming their audit
+    // channel auditV1, at different addresses, do not conflict.
+    const config = library("", { "specs/asyncapi/beta.yaml": bundle("Beta", "alphaEvents", "publishAlpha") });
 
-    assert.throws(() => generateAsyncApi(config, "portfolio"),
-        (error) => error instanceof AggregateError
-            && /redefines channels\.alphaEvents/.test(error.message)
-            && /already contributed by 'alpha'/.test(error.message));
+    const merged = YAML.parse(fs.readFileSync(generateAsyncApi(config, "portfolio"), "utf8"));
+
+    assert.deepStrictEqual(Object.keys(merged.channels).sort(), ["alpha.alphaEvents", "beta.alphaEvents"]);
+    assert.strictEqual(merged.operations["beta.publishAlpha"].channel.$ref, "#/channels/beta.alphaEvents");
 });
 
 test("members may share a server, because publishing to one broker is normal", () => {
