@@ -224,6 +224,8 @@ jobs:
       contents: write
       packages: write
       id-token: write
+      # The image workflow opens an issue when its promotion is blocked, and closes it once one is promoted.
+      issues: write
     uses: ./.github/workflows/api-only-publisher-image.yml
     with:
       version: ${{ inputs.republish_version != '' && inputs.republish_version || needs.Calculate-Version.outputs.next_version }}

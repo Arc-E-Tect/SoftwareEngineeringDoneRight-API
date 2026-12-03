@@ -2272,6 +2272,16 @@ A *CRITICAL* finding that has a fix blocks the release from reaching Docker Hub.
 The exceptions are listed in link:.trivyignore.yaml[`.trivyignore.yaml` →], each with its reason, the path it applies to, and the date it expires.
 Findings without a fix, which every Debian base has, are reported and do not block.
 
+The npm package is released before the image is scanned, so a blocked image would otherwise look like a finished release.
+A block is therefore made prominent, by link:docker/blocked-promotion.js[`docker/blocked-promotion.js` →]:
+
+* the run's summary lists every blocking finding -- the package, its installed version, the advisory and the version that fixes it -- and the remedy;
+* each blocking finding is an error annotation on the run;
+* an issue titled `Publisher <version> image not promoted: fixable CRITICAL in the toolchain` (or `in the image`) is opened with the same list and remedy, or the open one is updated, so one issue tells of the latest block;
+* the issue is closed, with a comment naming the digest, as soon as a later image is promoted to Docker Hub.
+
+For a finding in the image's toolchain the remedy is `scripts/toolchain-update.sh --audit-fix`, as <<toolchain-update,Updating the toolchain §>> describes; for one elsewhere in the image it is an update of what brings it in, or of the base image, or an exception in `.trivyignore.yaml` when the finding does not apply.
+
 Scan it yourself as your policy requires, for example:
 
 [source,console]
