@@ -1,3 +1,15 @@
+## [0.20.2](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.20.1...api-only-publisher-v0.20.2) (2026-12-03)
+
+
+### 🐛 Bug Fixes
+
+* **api-only-publisher:** apply npm audit fixes to the image's toolchain ([#154](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/154)) ([cd927a8](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/cd927a8d3b47dddb6cda888c3dce66f5c03189e5)), closes [#154](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/154)
+
+
+### 🔧 Misc
+
+* **api-only-publisher:** update README version to 0.20.1 [skip ci] ([fa7befc](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/fa7befc65062335f1ea5a422ec247d95e4698711))
+
 ## [0.20.1](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.20.0...api-only-publisher-v0.20.1) (2026-12-03)
 
 
