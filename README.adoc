@@ -114,6 +114,9 @@ Runnable projects that use the tools as any other project would: each is a stand
 
 |link:examples/transcriberj/generated-contract-tests/README.adoc[`examples/transcriberj/generated-contract-tests/` →]
 |A small Spring Boot service, and everything the API-Only TranscriberJ and its REST Docs and WireMock emitters generate for it: schema classes in every test suite, generated contract tests run against the real service and against a WireMock double, the fixtures that make them pass, the stubs as an archive and a Docker image, and published documentation from a documentation test suite.
+
+|link:examples/publisher/asyncapi-portfolio/README.adoc[`examples/publisher/asyncapi-portfolio/` →]
+|Two services that both name their channel `statusChangedV1` and their operation `publishStatusChanged`, and the AsyncAPI portfolio the API-Only Publisher generates from them, with every key under its service: `orders.statusChangedV1` and `shipping.statusChangedV1`.
 |===
 
 An example is versioned independently of every component, and is no part of any component's build, coverage or release: it has a build workflow of its own, whose path filters cover the example alone.
@@ -156,6 +159,7 @@ cd reference-api && npm run apionly -- build
 
 # An example, against the released versions of the tools
 cd examples/transcriberj/generated-contract-tests && ./gradlew check
+cd examples/publisher/asyncapi-portfolio && npm ci && npm test
 ----
 
 link:reference-api/README.adoc[`reference-api/` →] is the specification library the tools are tested against: two services, `system-admin` and `user-account`, built with the Publisher in this repository.
@@ -192,6 +196,10 @@ Its `"x-updater-command"` names what a dependency updater may run to apply npm a
 
 | link:examples/transcriberj/generated-contract-tests/[`examples/transcriberj/generated-contract-tests/` →]
 | Gradle wrapper and version catalog; npm: the released Publisher
+| A dependency updater
+
+| link:examples/publisher/asyncapi-portfolio/[`examples/publisher/asyncapi-portfolio/` →]
+| npm: the released Publisher, and `yaml`
 | A dependency updater
 
 | link:sedr_utils/nvd-cache-primer/[`sedr_utils/nvd-cache-primer/` →]

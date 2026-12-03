@@ -1,0 +1,5 @@
+address: orders.status-changed.v1
+description: The status changes of orders, in the order they happened.
+messages:
+  statusChanged:
+    $ref: ../../messages/orders/OrderStatusChangedMessageV1.yaml

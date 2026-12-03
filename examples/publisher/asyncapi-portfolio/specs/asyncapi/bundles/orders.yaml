@@ -1,0 +1,23 @@
+asyncapi: 3.1.0
+
+info:
+  title: Order events
+  version: 1.0.0
+  description: The events the orders service publishes.
+
+servers:
+  kafka:
+    $ref: ../servers/kafka.yaml
+
+channels:
+  statusChangedV1:
+    $ref: ../channels/orders/StatusChangedV1.yaml
+
+operations:
+  publishStatusChanged:
+    action: send
+    channel:
+      $ref: '#/channels/statusChangedV1'
+    summary: Publish that the status of an order changed.
+    messages:
+      - $ref: '#/channels/statusChangedV1/messages/statusChanged'

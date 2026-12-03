@@ -1,0 +1,25 @@
+type: object
+title: OrderStatusChangedEventV1
+description: The status of an order changed.
+additionalProperties: false
+required:
+  - orderId
+  - from
+  - to
+  - occurredAt
+properties:
+  orderId:
+    type: string
+    description: The order's id.
+  from:
+    type: string
+    enum: [PLACED, PAID, SHIPPED, CANCELLED]
+    description: The status before the change.
+  to:
+    type: string
+    enum: [PLACED, PAID, SHIPPED, CANCELLED]
+    description: The status after the change.
+  occurredAt:
+    type: string
+    format: date-time
+    description: When the status changed.

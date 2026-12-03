@@ -1,0 +1,23 @@
+asyncapi: 3.1.0
+
+info:
+  title: Shipping events
+  version: 1.0.0
+  description: The events the shipping service publishes.
+
+servers:
+  kafka:
+    $ref: ../servers/kafka.yaml
+
+channels:
+  statusChangedV1:
+    $ref: ../channels/shipping/StatusChangedV1.yaml
+
+operations:
+  publishStatusChanged:
+    action: send
+    channel:
+      $ref: '#/channels/statusChangedV1'
+    summary: Publish that the status of a shipment changed.
+    messages:
+      - $ref: '#/channels/statusChangedV1/messages/statusChanged'

@@ -1,0 +1,42 @@
+name: Example - Publisher AsyncAPI Portfolio Build
+on:
+  push:
+    paths:
+      - 'examples/publisher/asyncapi-portfolio/**/*.yaml'
+      - 'examples/publisher/asyncapi-portfolio/**/*.properties'
+      - 'examples/publisher/asyncapi-portfolio/**/*.js'
+      - 'examples/publisher/asyncapi-portfolio/package.json'
+      - 'examples/publisher/asyncapi-portfolio/package-lock.json'
+      - '.github/workflows/example-publisher-asyncapi-portfolio-build.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  Build-Example:
+    name: Build Example
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      # The example builds its contracts with the released API-Only Publisher, a Node.js tool.
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Build example
+        run: |
+          cd examples/publisher/asyncapi-portfolio
+          npm ci --no-audit --no-fund
+          npm test
