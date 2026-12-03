@@ -1453,6 +1453,9 @@ When that version changes, the review is redone rather than rewritten, and the c
 ==== What a dependency updater changes
 
 `"x-updater": "report-only"` in `docker/toolchain/package.json` asks a dependency updater to report a newer version of a tool, and what `npm audit` finds, rather than install anything there: installing one is the change above.
+`"x-updater-command"` next to it names the command a dependency updater may run instead, when `npm audit fix` can resolve a finding there: `scripts/toolchain-update.sh --audit-fix`, as an argument list run from `docker/toolchain/` without a shell.
+That is the change above, on its own branch and in its own pull request, and it prints that pull request's address.
+It wants a clean checkout of `origin/main`, and Docker to smoke-test the image.
 Everything in the Publisher's own link:package.json[`package.json` →] is an ordinary dependency, left to a dependency updater: `yaml`, and semantic-release and its plugins, with which the Publisher is released.
 link:../README.adoc#dependency-updates[The repository's dependency updates →] list every project, and which of the two changes it.
 

@@ -180,6 +180,7 @@ Every project's dependencies are updated by a dependency updater, which commits 
 | Redocly CLI and AsyncAPI CLI, the bundlers the Publisher pins and its Docker image installs
 | link:api-only-publisher/scripts/toolchain-update.sh[`api-only-publisher/scripts/toolchain-update.sh` →], link:api-only-publisher/README.adoc#toolchain-update[Moving the Publisher's own pins →].
 Its manifest says `"x-updater": "report-only"`: a dependency updater only reports a newer version and what `npm audit` finds.
+Its `"x-updater-command"` names what a dependency updater may run to apply npm audit fixes there: `toolchain-update.sh --audit-fix`, which opens a pull request of its own.
 
 | link:api-only-subscriber/[`api-only-subscriber/` →]
 | Gradle wrapper and version catalog; npm: semantic-release and its plugins
