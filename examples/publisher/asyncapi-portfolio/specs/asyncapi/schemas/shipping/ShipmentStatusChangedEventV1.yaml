@@ -1,0 +1,25 @@
+type: object
+title: ShipmentStatusChangedEventV1
+description: The status of a shipment changed.
+additionalProperties: false
+required:
+  - shipmentId
+  - from
+  - to
+  - occurredAt
+properties:
+  shipmentId:
+    type: string
+    description: The shipment's id.
+  from:
+    type: string
+    enum: [PACKED, DISPATCHED, DELIVERED]
+    description: The status before the change.
+  to:
+    type: string
+    enum: [PACKED, DISPATCHED, DELIVERED]
+    description: The status after the change.
+  occurredAt:
+    type: string
+    format: date-time
+    description: When the status changed.

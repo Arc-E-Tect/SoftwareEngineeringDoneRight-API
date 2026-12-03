@@ -1,0 +1,14 @@
+name: OrderStatusChangedV1
+title: Order status changed
+summary: The status of an order changed.
+contentType: application/json
+payload:
+  $ref: ../../schemas/orders/OrderStatusChangedEventV1.yaml
+examples:
+  - name: OrderStatusChangedExample
+    summary: Order ORD-1042 went from PLACED to PAID.
+    payload:
+      orderId: ORD-1042
+      from: PLACED
+      to: PAID
+      occurredAt: '2026-12-03T10:15:00Z'

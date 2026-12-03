@@ -1,0 +1,48 @@
+# apionly.yaml -- what this example builds, with the released API-Only Publisher.
+#
+# Two services, orders and shipping, each publish the change of a status. Each
+# author named the channel statusChangedV1 and the operation publishStatusChanged:
+# a key is local to its own document, so neither is wrong. The portfolio holds
+# both, each under its service: orders.statusChangedV1, shipping.statusChangedV1.
+
+schemaVersion: 1
+
+sources:
+  root: specs
+  asyncapi: asyncapi
+
+defaults:
+  asyncapi:
+    outputName: asyncapi.yaml
+
+build:
+  staging: build/api-only/staging
+  dist: build/api-only/dist
+
+# A message without an example cannot be turned into a contract test, so it is
+# an error here, not a warning.
+lint:
+  examples:
+    asyncapi: error
+
+toolchain:
+  asyncapi: "@asyncapi/cli@6.2.0"
+
+targets:
+  orders:
+    asyncapi:
+      bundle: bundles/orders.yaml
+  shipping:
+    asyncapi:
+      bundle: bundles/shipping.yaml
+
+  # Generated from its members, never hand-written, and never published.
+  portfolio:
+    asyncapi:
+      aggregate:
+        - orders
+        - shipping
+      info:
+        title: Shop events (portfolio)
+        version: 0.0.0
+        description: Every event the shop's services publish.

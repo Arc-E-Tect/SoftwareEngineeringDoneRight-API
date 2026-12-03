@@ -1,0 +1,13 @@
+{
+  "name": "publisher-asyncapi-portfolio",
+  "private": true,
+  "description": "Two services that name their channel and operation alike, and an AsyncAPI portfolio of both, built with the released API-Only Publisher.",
+  "scripts": {
+    "apionly": "api-only-publisher",
+    "test": "api-only-publisher build && api-only-publisher lint && node --test"
+  },
+  "devDependencies": {
+    "@arc-e-tect/api-only-publisher": "0.21.0",
+    "yaml": "2.9.1"
+  }
+}

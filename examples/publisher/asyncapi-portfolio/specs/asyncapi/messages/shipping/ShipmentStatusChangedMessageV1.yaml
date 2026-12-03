@@ -1,0 +1,14 @@
+name: ShipmentStatusChangedV1
+title: Shipment status changed
+summary: The status of a shipment changed.
+contentType: application/json
+payload:
+  $ref: ../../schemas/shipping/ShipmentStatusChangedEventV1.yaml
+examples:
+  - name: ShipmentStatusChangedExample
+    summary: Shipment SHP-7781 went from PACKED to DISPATCHED.
+    payload:
+      shipmentId: SHP-7781
+      from: PACKED
+      to: DISPATCHED
+      occurredAt: '2026-12-03T10:15:00Z'
