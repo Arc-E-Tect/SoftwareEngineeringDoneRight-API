@@ -1,3 +1,16 @@
+# [0.20.0](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.19.2...api-only-publisher-v0.20.0) (2026-12-03)
+
+
+### ✨ New and updated features
+
+* **api-only-publisher:** namespace each member's channel and operation keys in an AsyncAPI aggregate ([#151](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/151)) ([55a98cf](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/55a98cf609c29817f978386ed03c5daaac70ac8f)), closes [#151](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/151) [#149](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/149)
+
+
+### 🔧 Misc
+
+* dependency updates for API projects ([#132](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/132)) ([7ddfa5a](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/7ddfa5a79f8384ee0ad02bc81016efd1ea3a972d)), closes [#132](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/132)
+* **api-only-publisher:** update README version to 0.19.2 [skip ci] ([71cd9cd](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/71cd9cda2d37290393a66cad631ba5aa6a4f8c22))
+
 ## [0.19.2](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.19.1...api-only-publisher-v0.19.2) (2026-11-07)
 
 
