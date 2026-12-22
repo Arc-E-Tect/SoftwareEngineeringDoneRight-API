@@ -1,3 +1,11 @@
+## [0.21.1](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.21.0...api-only-publisher-v0.21.1) (2026-12-22)
+
+### 🔧 Misc
+
+* **api-only-publisher:** name the command a dependency updater may run to fix the toolchain ([#157](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/157)) ([4ce6a82](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/4ce6a822b3a25a4513b9207db3471cd388832680)), closes [#157](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/157)
+* update api-only-publisher dependencies ([#162](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/162)) ([0e29bac](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/0e29bac6d5ff3bc8a7be165bbb8ee43ed4b35c42)), references [#162](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/162)
+* **api-only-publisher:** update README version to 0.21.0 [skip ci] ([42fb9cb](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/42fb9cb92e8e5221c8a8efda976c1fdb15c5a2e4))
+
 # [0.21.0](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-publisher-v0.20.2...api-only-publisher-v0.21.0) (2026-12-03)
 
 
