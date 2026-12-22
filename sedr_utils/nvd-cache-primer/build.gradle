@@ -13,7 +13,7 @@ dependencyCheck {
         delay = 800
     }
     analyzers {
-        nodeAuditEnabled = false
-        nodeEnabled = false
+        nodeAudit.enabled = false
+        nodePackage.enabled = false
     }
 }
