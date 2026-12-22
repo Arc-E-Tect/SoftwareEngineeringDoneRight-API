@@ -204,7 +204,7 @@ dependencyCheck {
     analyzers {
         // A JVM build. The Node analyzers would only report on the release
         // bookkeeping's package-lock.json, which ships nowhere.
-        nodeAuditEnabled = false
-        nodeEnabled = false
+        nodeAudit.enabled = false
+        nodePackage.enabled = false
     }
 }
