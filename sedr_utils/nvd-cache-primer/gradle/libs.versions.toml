@@ -6,5 +6,5 @@ owasp-dependency-check = { id = "org.owasp.dependencycheck", version.ref = "owas
 
 [versions]
 
-owasp-dependency-check = "13.0.0"
+owasp-dependency-check = "13.1.0"
 
