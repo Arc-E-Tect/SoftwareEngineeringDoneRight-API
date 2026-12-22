@@ -4,13 +4,13 @@
   "description": "Release bookkeeping only. The plugin itself is a Gradle build; nothing here is published to npm.",
   "version": "0.0.0",
   "devDependencies": {
-    "@semantic-release/changelog": "^7.0.0",
-    "@semantic-release/commit-analyzer": "^13.0.1",
-    "@semantic-release/git": "^11.0.1",
-    "@semantic-release/github": "^12.0.11",
-    "@semantic-release/npm": "^13.2.0",
-    "@semantic-release/release-notes-generator": "^14.1.1",
-    "semantic-release": "^26.0.1"
+    "@semantic-release/changelog": "^8.0.0",
+    "@semantic-release/commit-analyzer": "^14.0.0",
+    "@semantic-release/git": "^12.0.0",
+    "@semantic-release/github": "^13.0.2",
+    "@semantic-release/npm": "^14.0.1",
+    "@semantic-release/release-notes-generator": "^15.0.1",
+    "semantic-release": "^26.0.3"
   },
   "engines": {
     "node": "^22.14.0 || ^24.10.0 || >=26.0.0"
