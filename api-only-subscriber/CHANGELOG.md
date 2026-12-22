@@ -1,3 +1,10 @@
+## [0.4.8](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-subscriber-v0.4.7...api-only-subscriber-v0.4.8) (2026-12-22)
+
+### 🔧 Misc
+
+* update api-only-subscriber dependencies ([#163](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/163)) ([382a86f](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/382a86fd7485f78f4f2b2e964e16d7f98babed86)), references [#163](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/163)
+* **api-only-subscriber:** update README version to 0.4.7 [skip ci] ([6116bf1](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/6116bf1c4fd1523689ef6e31a2fbe3bfb8f0306d))
+
 ## [0.4.7](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-subscriber-v0.4.6...api-only-subscriber-v0.4.7) (2026-12-03)
 
 
