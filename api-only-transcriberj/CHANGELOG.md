@@ -1,3 +1,13 @@
+## [0.21.4](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-transcriberj-v0.21.3...api-only-transcriberj-v0.21.4) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* **api-only-transcriberj:** depend on API-Only Subscriber 0.4.8 ([#166](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/166)) ([b808eb2](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/b808eb2bd7058f6bbc6b6806ad5cc2f0234bff0a)), references [#166](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/issues/166)
+
+### 🔧 Misc
+
+* **api-only-transcriberj:** update README version to 0.21.3 [skip ci] ([cf96942](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/commit/cf96942ca485f54e79b7204eae8c8bd4328e5851))
+
 ## [0.21.3](https://github.com/Arc-E-Tect/SoftwareEngineeringDoneRight-API/compare/api-only-transcriberj-v0.21.2...api-only-transcriberj-v0.21.3) (2026-12-22)
 
 ### 🔧 Misc
