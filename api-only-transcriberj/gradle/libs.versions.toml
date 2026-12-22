@@ -7,15 +7,15 @@ owasp-dependency-check      = { id = "org.owasp.dependencycheck",     version.re
 
 [versions]
 
-dsl-updater-core = "2.0.1"
+dsl-updater-core = "2.0.2"
 
-owasp-dependency-check = "13.0.0"
+owasp-dependency-check = "13.1.0"
 plugin-publish = "2.2.1"
 
 junit-jupiter   = "6.1.3"
 junit-platform  = "6.1.3"
 assertj         = "3.27.7"
-jackson = "2.23.0"
+jackson = "2.23.1"
 snakeyaml-engine = "3.2"
 api-only-subscriber = "0.4.7"
 sedr-library = "1.0.2"
