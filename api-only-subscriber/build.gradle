@@ -176,7 +176,7 @@ dependencyCheck {
     analyzers {
         // This is a JVM project. The Node analyzers only slow the scan down and
         // report on the test fixtures' package-lock.json, which ships nowhere.
-        nodeAuditEnabled = false
-        nodeEnabled = false
+        nodeAudit.enabled = false
+        nodePackage.enabled = false
     }
 }
